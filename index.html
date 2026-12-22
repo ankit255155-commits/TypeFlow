@@ -1,4 +1,4 @@
-  ```html
+ ```html
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-style="modern">
 <head>
@@ -312,40 +312,147 @@
     }
 
     /* ==========================================================================
-       AdSense Placeholder Containers
+       Adsterra Responsive Ad Containers & Desktop Side Rails
        ========================================================================== */
     .ad-wrapper {
-      margin: 20px auto;
-      display: flex;
-      justify-content: center;
-    }
-
-    .ad-slot {
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-      background-color: var(--bg-ad);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
+      margin: 18px auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 12px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      gap: 12px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .ad-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-ad);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      max-width: 100%;
+      overflow: hidden;
       transition: background-color var(--transition), border-color var(--transition);
     }
 
-    .ad-slot span {
-      font-size: 0.72rem;
-      text-transform: none;
-      letter-spacing: normal;
-      opacity: 0.85;
+    .ad-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .ad-desktop-728 {
+      min-height: 104px;
+      min-width: 740px;
+    }
+
+    .ad-mobile-320 {
+      min-height: 64px;
+      min-width: 332px;
+      display: none;
+    }
+
+    .ad-banner-468 {
+      min-height: 74px;
+      min-width: 480px;
+    }
+
+    .ad-rect-300 {
+      min-height: 264px;
+      min-width: 312px;
+    }
+
+    /* Desktop Left & Right Skyscraper Rails (only visible on wide screens >= 1360px) */
+    .ad-rail {
+      position: fixed;
+      top: 86px;
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--bg-ad);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ad-rail-left {
+      left: 14px;
+      width: 174px;
+    }
+
+    .ad-rail-right {
+      right: 14px;
+      width: 174px;
+    }
+
+    @media (min-width: 1360px) {
+      .ad-rail {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .ad-desktop-728 {
+        display: none;
+      }
+      .ad-mobile-320 {
+        display: flex;
+      }
+      .ad-banner-468 {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    /* Subtle Sponsored Direct-Link Banner */
+    .sponsored-strip {
+      width: 100%;
+      max-width: 728px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--bg-surface-solid), var(--accent-soft));
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .sponsored-strip strong {
+      color: var(--text-primary);
+    }
+
+    .sponsored-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .sponsored-cta:hover {
+      color: #ffffff;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     /* ==========================================================================
@@ -1511,12 +1618,65 @@
     </div>
   </header>
 
+  <!-- Adsterra Left Skyscraper 160x600 (Desktop >= 1360px) -->
+  <aside class="ad-rail ad-rail-left" aria-label="Advertisement">
+    <span class="ad-label">Sponsored</span>
+    <script>
+      atOptions = {
+        'key' : '779b9639af3afe31286050ba46b75506',
+        'format' : 'iframe',
+        'height' : 600,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/779b9639af3afe31286050ba46b75506"></script>
+  </aside>
+
+  <!-- Adsterra Right Half-Skyscraper 160x300 (Desktop >= 1360px) -->
+  <aside class="ad-rail ad-rail-right" aria-label="Advertisement">
+    <span class="ad-label">Sponsored</span>
+    <script>
+      atOptions = {
+        'key' : '72d2df1f745f8852190d79d49e30aa64',
+        'format' : 'iframe',
+        'height' : 300,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/72d2df1f745f8852190d79d49e30aa64"></script>
+  </aside>
+
   <main id="top" class="container">
-    <!-- AdSense Top Banner 728x90 -->
+    <!-- AdSense Top Banner 728x90 / Adsterra 728x90 & 320x50 -->
     <div class="ad-wrapper" aria-label="Advertisement">
-      <div class="ad-slot">
-        <strong>AdSense Top Banner (728 &times; 90)</strong>
-        <span>Responsive leaderboard placeholder — replace with your AdSense unit code</span>
+      <div class="ad-unit ad-desktop-728">
+        <span class="ad-label">Advertisement</span>
+        <script>
+          atOptions = {
+            'key' : '9c0f8e8df30d093a06fc422a74240b33',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/9c0f8e8df30d093a06fc422a74240b33"></script>
+      </div>
+
+      <div class="ad-unit ad-mobile-320">
+        <span class="ad-label">Advertisement</span>
+        <script>
+          atOptions = {
+            'key' : 'cc75885699a268cb5c145d45fbfff241',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/cc75885699a268cb5c145d45fbfff241"></script>
       </div>
     </div>
 
@@ -1627,11 +1787,34 @@
       </div>
     </section>
 
-    <!-- AdSense Bottom Banner -->
+    <!-- AdSense Bottom Banner / Adsterra 468x60 & Direct Smartlink -->
     <div class="ad-wrapper" aria-label="Advertisement">
-      <div class="ad-slot">
-        <strong>AdSense Bottom Banner</strong>
-        <span>Responsive display ad placeholder — placed safely below the typing tool</span>
+      <div class="ad-unit ad-banner-468">
+        <span class="ad-label">Advertisement</span>
+        <script>
+          atOptions = {
+            'key' : 'e9718ac6add38072e510340dcd9d4930',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/e9718ac6add38072e510340dcd9d4930"></script>
+      </div>
+
+      <div class="sponsored-strip">
+        <div>
+          <strong>Sponsored Resource:</strong> Explore curated productivity &amp; exam prep offers from our partners.
+        </div>
+        <a
+          href="https://araplhn.org/4/c3f806c156c404628ea72a8512cecb62"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="sponsored-cta"
+        >
+          Visit Partner &rarr;
+        </a>
       </div>
     </div>
 
@@ -1674,6 +1857,23 @@
         </article>
       </div>
     </section>
+
+    <!-- Adsterra 300x250 Medium Rectangle -->
+    <div class="ad-wrapper" aria-label="Advertisement">
+      <div class="ad-unit ad-rect-300">
+        <span class="ad-label">Advertisement</span>
+        <script>
+          atOptions = {
+            'key' : '59ec7883862c7f8487a0e52b95cf96e2',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/59ec7883862c7f8487a0e52b95cf96e2"></script>
+      </div>
+    </div>
 
     <!-- ======================================================================
          FAQ Accordion
@@ -2949,6 +3149,8 @@
       loadPassage(0);
     })();
   </script>
+  <!-- Adsterra Social Bar / Popunder Script -->
+  <script data-cfasync="false" src="https://bauval.org/14/6bd6eb77688e9b3c19314eff2f104f3e"></script>
 </body>
 </html>
-```  
+```   
